@@ -1,0 +1,38 @@
+{
+  "name": "compliance-checker",
+  "version": "1.0.0",
+  "description": "ADA/WCAG Compliance Checker - Desktop Application",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "webpack --mode production && electron .",
+    "dev": "webpack --mode development && electron .",
+    "build:renderer": "webpack --mode production",
+    "dist": "npm run build:renderer && set CSC_IDENTITY_AUTO_DISCOVERY=false&& electron-builder --win",
+    "postinstall": "npx playwright install chromium"
+  },
+  "build": {
+    "extends": "electron-builder.yml"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "axe-core": "^4.10.0",
+    "openai": "^6.39.1",
+    "playwright": "^1.49.0",
+    "playwright-core": "^1.49.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.0",
+    "babel-loader": "^9.2.1",
+    "css-loader": "^7.1.2",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "html-webpack-plugin": "^5.6.3",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1"
+  }
+}

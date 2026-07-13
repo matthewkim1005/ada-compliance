@@ -1,0 +1,40 @@
+appId: com.compliancechecker.app
+productName: Compliance Checker
+copyright: Copyright © 2024
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - src/main/**/*
+  - dist/renderer/**/*
+  - node_modules/**/*
+  - "!node_modules/playwright-core/bin/**"
+  - "!node_modules/playwright/.local-browsers/**"
+
+extraResources:
+  - from: node_modules/playwright-core/.local-browsers
+    to: playwright-browsers
+    filter:
+      - chromium-*/**/*
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "${productName}-Setup-${version}.${ext}"
+  signAndEditExecutable: false
+  sign: sign.js
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
+asar: true
+asarUnpack:
+  - node_modules/playwright-core/**
+  - node_modules/axe-core/**
